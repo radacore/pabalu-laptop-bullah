@@ -25,5 +25,6 @@ ENV PHP_OPCACHE_ENABLE=1 \
     AUTORUN_LARAVEL_MIGRATION_ISOLATION=false \
     SSL_MODE=off \
     TZ=Asia/Makassar
+COPY docker/nginx/fastcgi-buffers.conf /etc/nginx/server-opts.d/fastcgi-buffers.conf
 COPY --from=build --chown=www-data:www-data /app /var/www/html
 USER www-data
