@@ -24,7 +24,9 @@ ENV PHP_OPCACHE_ENABLE=1 \
     AUTORUN_ENABLED=true \
     AUTORUN_LARAVEL_MIGRATION_ISOLATION=false \
     SSL_MODE=off \
-    TZ=Asia/Makassar
-COPY docker/nginx/fastcgi-buffers.conf /etc/nginx/server-opts.d/fastcgi-buffers.conf
+    TZ=Asia/Makassar \
+    # Header Link preload aset (~13 KB) melebihi buffer default 8k -> 502.
+    NGINX_FASTCGI_BUFFER_SIZE=32k \
+    NGINX_FASTCGI_BUFFERS="8 16k"
 COPY --from=build --chown=www-data:www-data /app /var/www/html
 USER www-data
