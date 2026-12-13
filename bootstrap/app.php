@@ -16,6 +16,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Traefik (Coolify) terminates TLS on the Docker network.
+        $middleware->trustProxies(at: ['10.0.0.0/8', '172.16.0.0/12']);
+
         $middleware->encryptCookies(except: ['appearance', 'sidebar_state']);
 
         $middleware->web(append: [
